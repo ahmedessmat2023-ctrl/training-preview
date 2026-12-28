@@ -5,7 +5,7 @@
 <script>
 (async()=>{const $=i=>document.getElementById(i),LS=localStorage;let p
 if(location.hash.startsWith('#k='))history.replaceState(null,'',location.pathname+location.search)
-const open=async k=>{p??=await fetch('data.bin?v=52fb4fcba3').then(r=>{if(!r.ok)throw Error('net');return r.arrayBuffer()});const b=new Uint8Array(p),K=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:1500000},await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt'])
+const open=async k=>{p??=await fetch('data.bin?v=e890b0445f').then(r=>{if(!r.ok)throw Error('net');return r.arrayBuffer()});const b=new Uint8Array(p),K=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:1500000},await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt'])
 const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},K,b.slice(28));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
 const go=async k=>{const P=await open(k);LS.setItem('gcl-key',k);(0,eval)(P.shim)(P)}
 const ask=e=>{$('w').hidden=true;$('f').hidden=false;if(e)$('e').textContent=e.message==='net'?'تعذّر التحميل. تأكد من الإنترنت ثم حاول مرة أخرى.':'كلمة المرور غير صحيحة.'}
