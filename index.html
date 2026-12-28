@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Training preview</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eae9ee;color:#1d1530;font:17px/1.7 'Segoe UI',Tahoma,Arial,sans-serif}main{background:#fff;border-radius:22px;padding:32px;width:min(420px,calc(100vw - 32px));box-sizing:border-box}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 16px;color:#5b5469}input,button{font:inherit;width:100%;box-sizing:border-box;border-radius:12px;padding:11px 14px;min-height:48px}input{border:1px solid #aaa4b6;margin-bottom:12px}button{border:0;background:#5c3494;color:#fff;font-weight:600;cursor:pointer}:focus-visible{outline:2.5px solid #5c3494;outline-offset:3px}#e{color:#b3261e}</style></head><body>
+<main id="w"><p style="margin:0" role="status">جارٍ الفتح…</p></main>
+<main id="f" hidden><h1>اكتب مفتاح الدخول</h1><p id="e">افتح اللينك الكامل الذي وصلك، أو اكتب المفتاح هنا.</p><form><label for="k">المفتاح</label><input id="k" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false"><button>افتح</button></form></main>
+<script>
+(async()=>{const $=i=>document.getElementById(i),LS=localStorage;let p
+const m=location.hash.match(/^#k=([\w-]+)$/);if(m){LS.setItem('gcl-key',m[1]);history.replaceState(null,'',location.pathname+location.search)}
+const open=async k=>{p??=await fetch('data.bin?v=cb21a3a3cf').then(r=>{if(!r.ok)throw Error('net');return r.arrayBuffer()});const b=new Uint8Array(p),K=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:200000},await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt'])
+const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},K,b.slice(28));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+const go=async k=>{const P=await open(k);LS.setItem('gcl-key',k);(0,eval)(P.shim)(P)}
+const ask=e=>{$('w').hidden=true;$('f').hidden=false;if(e)$('e').textContent=e.message==='net'?'تعذّر التحميل. تأكد من الإنترنت ثم حاول مرة أخرى.':'المفتاح غير صحيح.'}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();go($('k').value.trim()).catch(ask)}
+const k=LS.getItem('gcl-key');if(!k)return ask();go(k).catch(ask)})()
+</script></body></html>
